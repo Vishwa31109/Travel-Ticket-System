@@ -83,8 +83,8 @@
 </div>
 
 <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 0; margin: 60px 0; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; left: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
-    <div style="position: absolute; bottom: -30%; right: -5%; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div style="position: absolute; top: -50%; left: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(100px);"></div>
+    <div style="position: absolute; bottom: -30%; right: -5%; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(100px);"></div>
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row align-items-center g-4">
             <div class="col-lg-6">
@@ -123,7 +123,7 @@
         {% for company in featured_companies %}
             <div class="col-md-4">
                 <div class="card h-100">
-                    <div style="background: linear-gradient(135deg, {% cycle '#667eea' '#764ba2' '#f093fb' %}  0%, {% cycle '#764ba2' '#667eea' '#4facfe' %} 100%); height: 180px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                    <div style="background: linear-gradient(135deg, {% cycle '#667eea' '#764ba2' '#f093fb' %} 0%, {% cycle '#764ba2' '#667eea' '#4facfe' %} 100%); height: 180px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
                         <i class="{% if company.category == 'bus' %}fas fa-bus{% elif company.category == 'train' %}fas fa-train{% elif company.category == 'flight' %}fas fa-plane{% else %}fas fa-shuttle-van{% endif %}"></i>
                     </div>
                     <div class="card-body">
@@ -151,7 +151,7 @@
 </div>
 
 <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 20px; padding: 80px 20px; margin: 60px 0; color: white; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(100px);"></div>
     <div class="container" style="position: relative; z-index: 1;">
         <div class="row align-items-center">
             <div class="col-lg-8 mx-auto text-center">
@@ -217,7 +217,7 @@
 </div>
 
 <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 20px; padding: 60px 30px; margin: 60px 0; color: white; position: relative; overflow: hidden;">
-    <div style="position: absolute; top: -30%; left: -10%; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div style="position: absolute; top: -30%; left: -10%; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; filter: blur(100px);"></div>
     <div class="container" style="position: relative; z-index: 1; text-align: center;">
         <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 30px;">
             📊 Our Success Stories
