@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmation - TravelTicket{% endblock %}
+
+{% block content %}
+<div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 80px 0; margin-bottom: 50px; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div class="container" style="position: relative; z-index: 1; text-align: center;">
+        <div style="font-size: 5rem; margin-bottom: 20px; animation: bounce 1s ease-in-out;">
+            ✅
+        </div>
+        <h1 class="display-4 fw-bold mb-3">Booking Confirmed!</h1>
+        <p style="font-size: 1.2rem; font-weight: 300;">Your ticket has been successfully booked. Get ready for an amazing journey!</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Confirmation Details Card -->
+            <div class="card mb-4" style="border: none; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); overflow: hidden;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; color: white;">
+                    <h3 class="mb-0" style="font-weight: 700;">Your Booking Details</h3>
+                </div>
+                <div class="card-body" style="padding: 30px;">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); padding: 18px; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-hashtag"></i> Booking Reference</p>
+                                <h5 class="fw-bold mb-0" style="font-family: 'Courier New', monospace; color: #667eea;">{{ booking.booking_reference }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); padding: 18px; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-calendar"></i> Booking Date</p>
+                                <h5 class="fw-bold mb-0" style="color: #10b981;">{{ booking.booking_date|date:"d M, Y • H:i" }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1)); padding: 18px; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-check"></i> Booking Status</p>
+                                <span class="badge" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 8px 14px; font-size: 0.9rem;">{{ booking.get_status_display }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(245, 87, 108, 0.1)); padding: 18px; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-wallet"></i> Payment Status</p>
+                                <span class="badge" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 8px 14px; font-size: 0.9rem;">{{ booking.get_payment_status_display }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trip Details Card -->
+            <div class="card mb-4" style="border: none; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); overflow: hidden;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; color: white;">
+                    <h5 class="mb-0" style="font-weight: 700;">🎫 Trip Details</h5>
+                </div>
+                <div class="card-body" style="padding: 25px;">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-map"></i> Route</p>
+                                <h6 class="fw-bold mb-0">{{ booking.schedule.route.departure_city }} → {{ booking.schedule.route.arrival_city }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-building"></i> Company</p>
+                                <h6 class="fw-bold mb-0">{{ booking.schedule.route.company.name }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-clock"></i> Departure</p>
+                                <h6 class="fw-bold mb-0">{{ booking.schedule.departure_date }} at {{ booking.schedule.route.departure_time }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-shuttle-van"></i> Vehicle</p>
+                                <h6 class="fw-bold mb-0">{{ booking.schedule.route.vehicle_type }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passenger Details Card -->
+            <div class="card mb-4" style="border: none; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); overflow: hidden;">
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 25px; color: white;">
+                    <h5 class="mb-0" style="font-weight: 700;">👤 Passenger Information</h5>
+                </div>
+                <div class="card-body" style="padding: 25px;">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-user"></i> Name</p>
+                                <h6 class="fw-bold mb-0">{{ booking.passenger_name }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-envelope"></i> Email</p>
+                                <h6 class="fw-bold mb-0" style="font-size: 0.95rem; word-break: break-all;">{{ booking.passenger_email }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-phone"></i> Phone</p>
+                                <h6 class="fw-bold mb-0">{{ booking.passenger_phone }}</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="padding: 15px; background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1)); border-radius: 12px;">
+                                <p class="text-muted small mb-1"><i class="fas fa-chair"></i> Seat Numbers</p>
+                                <div>
+                                    {% for seat in booking.seats.all %}
+                                        <span class="badge rounded-pill" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 6px 12px; margin-right: 5px; margin-bottom: 5px;">{{ seat.seat_number }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Summary Card -->
+            <div class="card mb-4" style="border: none; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); overflow: hidden; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                <div class="card-body" style="padding: 30px;">
+                    <div style="color: white;">
+                        <h5 class="mb-3" style="font-weight: 700; color: white;">💰 Price Summary</h5>
+                        <div class="mb-3 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.3);">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Ticket Price × {{ booking.seats.all|length }}</span>
+                                <span>₹{{ booking.total_price }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Taxes & Fees</span>
+                                <span>₹0</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between" style="font-size: 1.3rem;">
+                            <strong>Total Amount Paid</strong>
+                            <strong>₹{{ booking.total_price }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Information -->
+            <div style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1)); border: 2px solid #4facfe; border-radius: 12px; padding: 25px; margin-bottom: 30px;">
+                <h6 style="color: #4facfe; font-weight: 700; margin-bottom: 15px;">
+                    <i class="fas fa-lightbulb"></i> Important Information
+                </h6>
+                <ul class="mb-0" style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-right: 10px;"></i>
+                        Reach the departure point <strong>15 minutes</strong> before the scheduled time
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-right: 10px;"></i>
+                        Carry a <strong>valid ID proof</strong> along with you
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-right: 10px;"></i>
+                        Check-in using your <strong>Booking Reference</strong> number
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle" style="color: #10b981; margin-right: 10px;"></i>
+                        Keep your <strong>confirmation email</strong> for reference
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-grid gap-2 d-md-flex mb-4">
+                <a href="{% url 'home' %}" class="btn btn-primary" style="flex: 1; padding: 12px 20px; border-radius: 10px; font-weight: 600; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                    <i class="fas fa-plus-circle me-2"></i> Book Another Ticket
+                </a>
+                <a href="{% url 'my_bookings' %}" class="btn btn-outline-primary" style="flex: 1; padding: 12px 20px; border-radius: 10px; font-weight: 600; border: 2px solid #667eea; color: #667eea;">
+                    <i class="fas fa-history me-2"></i> View All Bookings
+                </a>
+            </div>
+
+            <!-- Email Confirmation -->
+            <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; text-align: center;">
+                <p class="text-muted mb-0">
+                    <i class="fas fa-check-circle me-2" style="color: #10b981;"></i>
+                    Confirmation email sent to <strong>{{ booking.passenger_email }}</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+</style>
+{% endblock %}

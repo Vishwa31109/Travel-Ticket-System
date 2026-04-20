@@ -1,0 +1,241 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-4" style="position: relative; z-index: 1; letter-spacing: -1px;">
+                    🚀 Book Your Travel Tickets
+                </h1>
+                <p class="lead mb-5" style="position: relative; z-index: 1; font-size: 1.3rem; font-weight: 300;">
+                    Fast, Easy, and Reliable - Your one-stop solution for all transport bookings
+                </p>
+                <a href="{% url 'search_routes' %}" class="btn btn-warning btn-lg">
+                    <i class="fas fa-search me-2"></i> Start Searching Now
+                </a>
+            </div>
+            <div class="col-lg-6 text-center" style="position: relative; z-index: 1;">
+                <div style="font-size: 200px; opacity: 0.15;">
+                    <i class="fas fa-bus"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="search-card">
+        <form method="get" action="{% url 'search_routes' %}" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label fw-600">From</label>
+                <input type="text" name="departure_city" class="form-control" placeholder="Departure City" value="{{ request.GET.departure_city }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-600">To</label>
+                <input type="text" name="arrival_city" class="form-control" placeholder="Arrival City" value="{{ request.GET.arrival_city }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-600">Date</label>
+                <input type="date" name="departure_date" class="form-control" value="{{ request.GET.departure_date }}">
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="section-title">Why Choose TravelTicket?</h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card feature-card h-100">
+                <i class="fas fa-bolt"></i>
+                <h5 class="mt-3">Lightning Fast</h5>
+                <p>Book your tickets in just a few clicks with our streamlined process</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card h-100">
+                <i class="fas fa-lock-open"></i>
+                <h5 class="mt-3">Secure & Safe</h5>
+                <p>Your personal and payment data is protected with encryption</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card h-100">
+                <i class="fas fa-star"></i>
+                <h5 class="mt-3">Best Deals</h5>
+                <p>Get exclusive offers and discounts on every booking</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card feature-card h-100">
+                <i class="fas fa-headset"></i>
+                <h5 class="mt-3">24/7 Support</h5>
+                <p>Our customer support team is always ready to help you</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 0; margin: 60px 0; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50%; left: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div style="position: absolute; bottom: -30%; right: -5%; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 20px;">
+                    🌍 Travel Anywhere, Anytime
+                </h2>
+                <p style="font-size: 1.1rem; font-weight: 300; margin-bottom: 30px;">
+                    With our extensive network of transport providers, you can book tickets to any destination. From buses to trains, flights to coaches - we've got you covered.
+                </p>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 15px; font-size: 1.05rem;">
+                        <i class="fas fa-check-circle me-2"></i> 100+ Travel Routes
+                    </li>
+                    <li style="margin-bottom: 15px; font-size: 1.05rem;">
+                        <i class="fas fa-check-circle me-2"></i> 50+ Transport Partners
+                    </li>
+                    <li style="font-size: 1.05rem;">
+                        <i class="fas fa-check-circle me-2"></i> Million+ Happy Customers
+                    </li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+                    <div style="aspect-ratio: 1/1; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: white; font-size: 100px;">
+                        <i class="fas fa-map"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="section-title">Featured Transport Companies</h2>
+    <div class="row g-4">
+        {% for company in featured_companies %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div style="background: linear-gradient(135deg, {% cycle '#667eea' '#764ba2' '#f093fb' %}  0%, {% cycle '#764ba2' '#667eea' '#4facfe' %} 100%); height: 180px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                        <i class="{% if company.category == 'bus' %}fas fa-bus{% elif company.category == 'train' %}fas fa-train{% elif company.category == 'flight' %}fas fa-plane{% else %}fas fa-shuttle-van{% endif %}"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ company.name }}</h5>
+                        <p class="text-muted small mb-2">
+                            <span class="badge bg-info">{{ company.get_category_display|upper }}</span>
+                        </p>
+                        <p class="card-text" style="font-size: 0.95rem;">{{ company.description|truncatewords:15 }}</p>
+                        <div class="rating-stars mb-3">
+                            {% for i in "12345" %}
+                                {% if i|add:0 <= company.rating %}
+                                    <i class="fas fa-star"></i>
+                                {% else %}
+                                    <i class="far fa-star"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span style="color: #666; margin-left: 8px;">({{ company.rating|floatformat:1 }} / 5)</span>
+                        </div>
+                        <a href="{% url 'company_detail' company.id %}" class="btn btn-primary btn-sm w-100">View Routes</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 20px; padding: 80px 20px; margin: 60px 0; color: white; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50%; right: -10%; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div class="container" style="position: relative; z-index: 1;">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h3 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 20px;">
+                    🎉 Special Offers & Discounts
+                </h3>
+                <p style="font-size: 1.1rem; margin-bottom: 40px; font-weight: 300;">
+                    Subscribe to our newsletter and unlock exclusive deals. Get up to 30% off on your next booking!
+                </p>
+                <form class="row g-2 justify-content-center">
+                    <div class="col-md-6">
+                        <input type="email" class="form-control" placeholder="Enter your email" style="border-radius: 10px; padding: 12px 18px; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-dark w-100" style="border-radius: 10px; padding: 12px 24px; border: none; font-weight: 600;">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="section-title">How It Works</h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card text-center h-100" style="border-top: 4px solid #667eea;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; margin: 20px auto; box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h5 class="fw-bold">Search Routes</h5>
+                <p style="font-size: 0.9rem; color: #666;">Find your perfect route from thousands of options</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center h-100" style="border-top: 4px solid #764ba2;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; margin: 20px auto; box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3);">
+                    <i class="fas fa-chair"></i>
+                </div>
+                <h5 class="fw-bold">Select Seats</h5>
+                <p style="font-size: 0.9rem; color: #666;">Choose your favorite seats interactively</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center h-100" style="border-top: 4px solid #f093fb;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; margin: 20px auto; box-shadow: 0 8px 20px rgba(240, 147, 251, 0.3);">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h5 class="fw-bold">Pay Securely</h5>
+                <p style="font-size: 0.9rem; color: #666;">Multiple payment options available</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center h-100" style="border-top: 4px solid #f5576c;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; margin: 20px auto; box-shadow: 0 8px 20px rgba(245, 87, 108, 0.3);">
+                    <i class="fas fa-plane"></i>
+                </div>
+                <h5 class="fw-bold">Travel Now</h5>
+                <p style="font-size: 0.9rem; color: #666;">Get your e-ticket and start your journey</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 20px; padding: 60px 30px; margin: 60px 0; color: white; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -30%; left: -10%; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; blur: 100px;"></div>
+    <div class="container" style="position: relative; z-index: 1; text-align: center;">
+        <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 30px;">
+            📊 Our Success Stories
+        </h2>
+        <div class="row">
+            <div class="col-md-4">
+                <h3 style="font-size: 3rem; font-weight: 800;">1M+</h3>
+                <p style="font-size: 1.1rem;">Happy Customers</p>
+            </div>
+            <div class="col-md-4">
+                <h3 style="font-size: 3rem; font-weight: 800;">50+</h3>
+                <p style="font-size: 1.1rem;">Transport Partners</p>
+            </div>
+            <div class="col-md-4">
+                <h3 style="font-size: 3rem; font-weight: 800;">24/7</h3>
+                <p style="font-size: 1.1rem;">Customer Support</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

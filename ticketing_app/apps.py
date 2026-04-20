@@ -1,0 +1,11 @@
+"""
+Apps configuration for ticketing_app.
+"""
+
+from django.apps import AppConfig
+
+
+class TicketingAppConfig(AppConfig):
+    default_auto_field = 'django.db.models.BigAutoField'
+    name = 'ticketing_app'
+    verbose_name = 'Ticketing Platform'

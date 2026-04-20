@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block title %}Route Details - TravelTicket{% endblock %}
+
+{% block content %}
+<div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 50px 0; margin-bottom: 40px;">
+    <div class="container">
+        <nav aria-label="breadcrumb" style="margin-bottom: 20px;">
+            <ol class="breadcrumb" style="background: none; margin-bottom: 0;">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}" style="color: rgba(255,255,255,0.8);">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'search_routes' %}" style="color: rgba(255,255,255,0.8);">Routes</a></li>
+                <li class="breadcrumb-item active" style="color: white;">Details</li>
+            </ol>
+        </nav>
+        <h1 class="display-4 fw-bold mb-2">{{ route.departure_city }} → {{ route.arrival_city }}</h1>
+        <p style="font-size: 1.1rem; font-weight: 300;">{{ route.company.name }} • {{ route.vehicle_type }}</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card mb-4" style="border: none; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); overflow: hidden;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; color: white;">
+                    <h3 class="mb-0" style="font-weight: 700;">Route Information</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)); padding: 20px; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-clock" style="color: #667eea; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                                <p class="text-muted small mb-1">Departure</p>
+                                <p class="fw-bold mb-0" style="font-size: 1.3rem;">{{ route.departure_time }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(245, 87, 108, 0.1)); padding: 20px; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-flag-checkered" style="color: #f5576c; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                                <p class="text-muted small mb-1">Arrival</p>
+                                <p class="fw-bold mb-0" style="font-size: 1.3rem;">{{ route.arrival_time }}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1)); padding: 20px; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-road" style="color: #4facfe; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                                <p class="text-muted small mb-1">Distance</p>
+                                <p class="fw-bold mb-0" style="font-size: 1.3rem;">{{ route.distance }} <span style="font-size: 0.8rem;">km</span></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); padding: 20px; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-hourglass-half" style="color: #10b981; font-size: 1.5rem; margin-bottom: 10px;"></i>
+                                <p class="text-muted small mb-1">Duration</p>
+                                <p class="fw-bold mb-0" style="font-size: 1.3rem;">{{ route.duration }} <span style="font-size: 0.8rem;">min</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 30px 0;">
+
+                    <h5 class="mb-3" style="font-weight: 700;">✨ Amenities</h5>
+                    <div class="mb-3">
+                        {% for amenity in route.amenities_list %}
+                            <span class="badge rounded-pill" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-right: 8px; margin-bottom: 8px; padding: 10px 16px; font-size: 0.9rem;">
+                                <i class="fas fa-check-circle me-1"></i> {{ amenity }}
+                            </span>
+                        {% endfor %}
+                    </div>
+
+
+                    <h5 class="mb-3" style="font-weight: 700; margin-top: 30px;">📅 Available Schedules</h5>
+                    {% if schedules %}
+                        <div class="row g-3">
+                            {% for schedule in schedules %}
+                                <div class="col-md-6">
+                                    <div style="border: 2px solid #e5e7eb; border-radius: 12px; padding: 20px;">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <p class="text-muted small mb-1">Departure Date</p>
+                                                <p class="fw-bold" style="font-size: 1.1rem;">{{ schedule.departure_date }}</p>
+                                            </div>
+                                            <span class="badge" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 6px 12px; font-size: 0.85rem;">
+                                                {{ schedule.get_status_display }}
+                                            </span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <p class="text-muted small mb-1">Available Seats</p>
+                                            <p class="fw-bold" style="font-size: 1.2rem; color: #667eea;">{{ schedule.available_seats }}</p>
+                                        </div>
+                                        {% if schedule.available_seats > 0 and user.is_authenticated %}
+                                            <a href="{% url 'select_seats' schedule.id %}" class="btn btn-primary w-100" style="border-radius: 10px; padding: 10px 15px; font-weight: 600;">
+                                                <i class="fas fa-chair me-2"></i> Select Seats
+                                            </a>
+                                        {% elif not user.is_authenticated %}
+                                            <a href="{% url 'login' %}" class="btn btn-primary w-100" style="border-radius: 10px; padding: 10px 15px; font-weight: 600;">
+                                                <i class="fas fa-sign-in-alt me-2"></i> Login to Book
+                                            </a>
+                                        {% else %}
+                                            <button class="btn btn-secondary w-100" disabled style="border-radius: 10px; padding: 10px 15px;">
+                                                <i class="fas fa-times me-2"></i> Sold Out
+                                            </button>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1)); border-radius: 12px; padding: 20px; border-left: 4px solid #ef4444;">
+                            <p class="mb-0">
+                                <i class="fas fa-exclamation-circle" style="color: #ef4444; margin-right: 10px;"></i>
+                                <strong>No schedules available</strong> for this route at the moment.
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card mb-4" style="border: none; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); overflow: hidden; position: sticky; top: 20px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 25px; color: white; text-align: center;">
+                    <p class="text-muted small mb-2" style="color: rgba(255,255,255,0.9);">Price Per Seat</p>
+                    <h2 class="mb-0" style="font-weight: 800;">₹{{ route.price_per_seat }}</h2>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 12px;">
+                            <p class="text-muted small mb-1"><i class="fas fa-car"></i> Vehicle Type</p>
+                            <p class="fw-bold mb-0">{{ route.vehicle_type }}</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 12px;">
+                            <p class="text-muted small mb-1"><i class="fas fa-users"></i> Total Seats</p>
+                            <p class="fw-bold mb-0">{{ route.total_seats }} seats</p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                            <p class="text-muted small mb-1"><i class="fas fa-check"></i> Available</p>
+                            <p class="fw-bold mb-0" style="color: #10b981;">{{ route.available_seats }} seats</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if reviews %}
+                <div class="card" style="border: none; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); overflow: hidden;">
+                    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 25px; color: white;">
+                        <h5 class="card-title mb-0" style="font-weight: 700;">⭐ Reviews & Ratings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                {% for i in "12345" %}
+                                    {% if i|add:0 <= avg_rating %}
+                                        <i class="fas fa-star" style="color: #f5576c; font-size: 1.2rem;"></i>
+                                    {% else %}
+                                        <i class="far fa-star" style="color: #ddd; font-size: 1.2rem;"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                <span class="fw-bold" style="margin-left: 8px;">{{ avg_rating|floatformat:1 }} / 5</span>
+                            </div>
+                        </div>
+
+                        <div style="max-height: 400px; overflow-y: auto;">
+                            {% for review in reviews %}
+                                <div class="mb-3 pb-3" style="border-bottom: 1px solid #eee;">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <strong style="color: #333;">{{ review.user.first_name }} {{ review.user.last_name }}</strong>
+                                        <small class="text-muted">{{ review.created_at|date:"M d, Y" }}</small>
+                                    </div>
+                                    <div style="margin-bottom: 8px;">
+                                        {% for i in "12345" %}
+                                            {% if i|add:0 <= review.rating %}
+                                                <i class="fas fa-star" style="color: #f5576c; font-size: 0.9rem;"></i>
+                                            {% else %}
+                                                <i class="far fa-star" style="color: #ddd; font-size: 0.9rem;"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                    <p class="small text-muted mb-0">{{ review.comment }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'add_review' route.company.id %}" class="btn btn-outline-primary btn-sm w-100" style="border-radius: 10px; margin-top: 15px;">
+                                <i class="fas fa-star me-2"></i> Add Review
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

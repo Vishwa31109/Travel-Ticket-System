@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment - TravelTicket{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h2 class="mb-4">Payment</h2>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Order Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-3">
+                                <strong>Route:</strong> {{ schedule.route.departure_city }} → {{ schedule.route.arrival_city }}
+                            </p>
+                            <p class="mb-3">
+                                <strong>Date:</strong> {{ schedule.departure_date }}
+                            </p>
+                            <p class="mb-3">
+                                <strong>Seats:</strong>
+                                {% for seat in selected_seats %}
+                                    <span class="badge bg-secondary">{{ seat.seat_number }}</span>
+                                {% endfor %}
+                            </p>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <strong>₹{{ total_price }}</strong>
+                            </div>
+
+                            {% if promo_code %}
+                                <div class="d-flex justify-content-between mb-2 text-success">
+                                    <span>Discount ({{ promo_code }}):</span>
+                                    <strong>-₹{{ discount }}</strong>
+                                </div>
+                            {% endif %}
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between">
+                                <span class="fs-5"><strong>Total Amount:</strong></span>
+                                <strong class="fs-5 price-tag">₹{{ total_price }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Select Payment Method</h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="post" action="{% url 'confirm_booking' schedule.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="total_price" value="{{ total_price }}">
+
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment_method" id="credit" value="credit_card" checked>
+                                        <label class="form-check-label" for="credit">
+                                            <i class="fas fa-credit-card"></i> Credit Card
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment_method" id="debit" value="debit_card">
+                                        <label class="form-check-label" for="debit">
+                                            <i class="fas fa-credit-card"></i> Debit Card
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="payment_method" id="upi" value="upi">
+                                        <label class="form-check-label" for="upi">
+                                            <i class="fas fa-mobile-alt"></i> UPI
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-success btn-lg w-100">
+                                    <i class="fas fa-lock"></i> Complete Payment
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card position-sticky" style="top: 20px;">
+                        <div class="card-body">
+                            <h5 class="card-title">Price Breakdown</h5>
+                            <div class="mb-3">
+                                <small class="text-muted">Number of Seats</small>
+                                <p class="fw-bold">{{ selected_seats.count }}</p>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted">Price per Seat</small>
+                                <p class="fw-bold">₹{{ schedule.route.price_per_seat }}</p>
+                            </div>
+                            <hr>
+                            <div>
+                                <small class="text-muted">Total Amount</small>
+                                <p class="fs-5 fw-bold price-tag">₹{{ total_price }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
